@@ -4,535 +4,290 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tarte Au Chocolat</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:#050505;color:#fff;overflow-x:hidden}
-a{text-decoration:none;color:inherit}
-img{display:block;max-width:100%}
-button{cursor:pointer;border:none;background:none;color:inherit;font-family:inherit}
-
-/* Animations */
-@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
-@keyframes pulse{0%,100%{box-shadow:0 0 15px rgba(221,154,77,0.3)}50%{box-shadow:0 0 30px rgba(221,154,77,0.6)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pop{from{opacity:0;transform:scale(0.85)}to{opacity:1;transform:scale(1)}}
-@keyframes slideDown{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
-@keyframes ring{0%{transform:scale(1);opacity:0.5}100%{transform:scale(1.6);opacity:0}}
-
-.shim{background:linear-gradient(90deg,#dd9a4d,#f2d7b0,#dd9a4d);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite}
-.glass{background:rgba(255,255,255,0.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.06)}
-.grad-btn{background:linear-gradient(135deg,#b86a24,#dd9a4d);transition:all 0.3s}
-.grad-btn:hover{background:linear-gradient(135deg,#dd9a4d,#b86a24);transform:translateY(-1px);box-shadow:0 8px 25px rgba(221,154,77,0.3)}
-.wa-btn{background:linear-gradient(135deg,#25D366,#128C7E);transition:all 0.3s}
-.wa-btn:hover{transform:translateY(-1px);box-shadow:0 8px 25px rgba(37,211,102,0.3)}
-.badge-red{background:linear-gradient(135deg,#dc2626,#ef4444);animation:pulse 2s infinite}
-.badge-green{background:#22c55e}
-.input-f{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px 16px;color:#fff;font-size:14px;width:100%;outline:none;transition:border-color 0.3s}
-.input-f:focus{border-color:#dd9a4d}
-.input-f::placeholder{color:#555}
-
-/* Nav */
-.nav{position:sticky;top:0;z-index:50;background:rgba(5,5,5,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.05)}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:between;height:60px}
-.topbar{background:#1a0d05;border-bottom:1px solid rgba(255,255,255,0.03);padding:8px 20px;font-size:12px}
-.topbar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;color:#b8860b}
-
-/* Cards */
-.card{background:rgba(255,255,255,0.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.06);border-radius:16px;overflow:hidden;transition:all 0.4s cubic-bezier(0.4,0,0.2,1);cursor:pointer}
-.card:hover{transform:translateY(-6px);box-shadow:0 15px 40px rgba(221,154,77,0.12);border-color:rgba(221,154,77,0.25)}
-.card:hover .card-img{transform:scale(1.06)}
-.card-img{width:100%;height:192px;object-fit:cover;transition:transform 0.5s}
-
-/* Modal */
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:20px;padding-top:40px;overflow-y:auto}
-.modal-bg.open{display:flex}
-.modal-box{background:#0e0e0e;border:1px solid rgba(255,255,255,0.1);border-radius:20px;width:100%;max-width:420px;overflow:hidden;animation:pop 0.35s ease-out}
-
-/* Payment radio */
-.pay-opt{cursor:pointer;transition:all 0.25s;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02)}
-.pay-opt:hover{border-color:rgba(221,154,77,0.3);background:rgba(221,154,77,0.04)}
-.pay-opt.on{border-color:#dd9a4d;background:rgba(221,154,77,0.08)}
-.radio{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);position:relative;transition:all 0.25s;flex-shrink:0}
-.pay-opt.on .radio{background:#dd9a4d;border-color:#dd9a4d}
-.pay-opt.on .radio::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;background:#1a0d05;border-radius:50%}
-
-/* Toast */
-.toast-box{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.toast{animation:slideDown 0.35s ease-out;backdrop-filter:blur(12px);border-radius:12px;padding:12px 20px;font-size:14px;font-weight:500;pointer-events:auto}
-.toast-s{background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);color:#86efac}
-.toast-e{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#fca5a5}
-
-/* Music btn */
-.music-fab{position:fixed;bottom:24px;left:24px;z-index:90;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#3a1b0d,#7d4120,#dd9a4d);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(221,154,77,0.3);transition:transform 0.3s}
-.music-fab:hover{transform:scale(1.1)}
-.music-fab svg{width:22px;height:22px;fill:#fff}
-.music-fab.on svg{animation:spin 2s linear infinite}
-.ring-anim{position:absolute;inset:-5px;border-radius:50%;border:2px solid #dd9a4d;animation:ring 1.5s ease-out infinite;display:none}
-.music-fab.on .ring-anim{display:block}
-
-/* Section reveal */
-.sr{opacity:0;transform:translateY(35px);transition:all 0.7s ease-out}
-.sr.vis{opacity:1;transform:translateY(0)}
-
-/* Responsive */
-@media(max-width:768px){
-.hero-t{font-size:2.5rem!important}
-.hero-t2{font-size:2.5rem!important}
-.section-t{font-size:2rem!important}
-.grid-3{grid-template-columns:1fr!important}
-.grid-2{grid-template-columns:1fr!important}
-.nav-links{display:none!important}
-.mob-btn{display:flex!important}
-}
-@media(min-width:769px){
-.mob-menu{display:none!important}
-.mob-btn{display:none!important}
-}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:#050505;color:#fff;overflow-x:hidden}a{text-decoration:none;color:inherit}img{display:block;max-width:100%}button{cursor:pointer;border:none;background:none;color:inherit;font-family:inherit}
+@keyframes fu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes sh{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes pu{0%,100%{box-shadow:0 0 15px rgba(221,154,77,.3)}50%{box-shadow:0 0 30px rgba(221,154,77,.6)}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes sd{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ri{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.6);opacity:0}}
+@keyframes eq1{0%,100%{height:4px}50%{height:16px}}
+@keyframes eq2{0%,100%{height:8px}50%{height:20px}}
+@keyframes eq3{0%,100%{height:6px}50%{height:14px}}
+@keyframes eq4{0%,100%{height:10px}50%{height:18px}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 20px rgba(221,154,77,.15)}50%{box-shadow:0 0 40px rgba(221,154,77,.3)}}
+.shm{background:linear-gradient(90deg,#dd9a4d,#f2d7b0,#dd9a4d);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:sh 3s linear infinite}
+.gl{background:rgba(255,255,255,.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.06);border-radius:16px}
+.gb{background:linear-gradient(135deg,#b86a24,#dd9a4d);color:#fff;transition:all .3s;border-radius:12px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.gb:hover{background:linear-gradient(135deg,#dd9a4d,#b86a24);transform:translateY(-2px);box-shadow:0 8px 25px rgba(221,154,77,.3)}
+.wb{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;transition:all .3s;border-radius:12px;font-weight:600}
+.wb:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(37,211,102,.3)}
+.br{background:linear-gradient(135deg,#dc2626,#ef4444);animation:pu 2s infinite;color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:8px;position:absolute;top:10px;left:10px;z-index:2}
+.bg_{background:#22c55e;color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:8px;position:absolute;top:10px;left:10px;z-index:2}
+.bb{background:#f59e0b;color:#1a0d05;font-size:10px;font-weight:700;padding:4px 10px;border-radius:8px;position:absolute;top:10px;left:10px;z-index:2}
+.crd{background:rgba(255,255,255,.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden;cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.crd:hover{transform:translateY(-6px);box-shadow:0 15px 40px rgba(221,154,77,.12);border-color:rgba(221,154,77,.25)}
+.crd:hover .cim{transform:scale(1.06)}
+.cim{width:100%;height:200px;object-fit:cover;transition:transform .5s}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:20px;padding-top:30px;overflow-y:auto}
+.mo.op{display:flex}
+.mb{background:#0e0e0e;border:1px solid rgba(255,255,255,.1);border-radius:20px;width:100%;max-width:420px;overflow:hidden;animation:pop .35s ease-out}
+.po{cursor:pointer;transition:all .25s;border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+.po:hover{border-color:rgba(221,154,77,.3);background:rgba(221,154,77,.04)}
+.po.on{border-color:#dd9a4d;background:rgba(221,154,77,.08)}
+.ra{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.2);position:relative;transition:all .25s;flex-shrink:0}
+.po.on .ra{background:#dd9a4d;border-color:#dd9a4d}
+.po.on .ra:after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;background:#1a0d05;border-radius:50%}
+.inf{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 16px;color:#fff;font-size:14px;width:100%;outline:none;transition:border-color .3s;font-family:'Inter',sans-serif}
+.inf:focus{border-color:#dd9a4d}
+.inf::placeholder{color:#555}
+.tb{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.tt{animation:sd .35s ease-out;backdrop-filter:blur(12px);border-radius:12px;padding:12px 20px;font-size:14px;font-weight:500;pointer-events:auto;transition:opacity .3s}
+.ts{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:#86efac}
+.te{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:#fca5a5}
+.mf{position:fixed;bottom:24px;left:24px;z-index:90;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#3a1b0d,#7d4120,#dd9a4d);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(221,154,77,.3);transition:transform .3s}
+.mf:hover{transform:scale(1.1)}
+.mf svg{width:22px;height:22px;fill:#fff}
+.mf.on svg{animation:sp 2s linear infinite}
+.mrn{position:absolute;inset:-5px;border-radius:50%;border:2px solid #dd9a4d;animation:ri 1.5s ease-out infinite;display:none}
+.mf.on .mrn{display:block}
+.sr{opacity:0;transform:translateY(35px);transition:all .7s ease-out}
+.sr.vi{opacity:1;transform:translateY(0)}
+.pu-glow{animation:pu 3s ease-in-out infinite}
+.sp-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:300;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.sp-backdrop.open{opacity:1;pointer-events:auto}
+.sp-panel{position:fixed;top:0;bottom:0;right:0;width:380px;max-width:92vw;background:rgba(14,14,14,.97);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-left:1px solid rgba(255,255,255,.06);z-index:301;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);overflow:hidden}
+.sp-panel.open{transform:translateX(0);overflow-y:auto}
+.sp-panel::-webkit-scrollbar{width:4px}
+.sp-panel::-webkit-scrollbar-track{background:transparent}
+.sp-panel::-webkit-scrollbar-thumb{background:rgba(221,154,77,.3);border-radius:4px}
+.sp-head{padding:24px 24px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:rgba(14,14,14,.97);backdrop-filter:blur(30px);z-index:2}
+.sp-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;display:flex;align-items:center;gap:10px}
+.sp-title-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,rgba(221,154,77,.15),rgba(221,154,77,.05));border:1px solid rgba(221,154,77,.2);display:flex;align-items:center;justify-content:center;font-size:16px}
+.sp-close{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:18px;color:#888;transition:all .25s}
+.sp-close:hover{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#ef4444}
+.sp-sec{padding:24px}
+.sp-sec+.sp-sec{border-top:1px solid rgba(255,255,255,.04)}
+.sp-sec-title{font-size:11px;font-weight:600;color:#dd9a4d;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.sp-sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(to left,rgba(221,154,77,.2),transparent)}
+.music-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:20px;transition:all .35s}
+.music-card.playing{border-color:rgba(221,154,77,.2);animation:glowPulse 3s ease-in-out infinite}
+.music-row{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.music-thumb{width:52px;height:52px;border-radius:12px;overflow:hidden;flex-shrink:0}
+.music-thumb img{width:100%;height:100%;object-fit:cover}
+.music-info{flex:1;min-width:0}
+.music-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+.music-status{font-size:11px;color:#666;display:flex;align-items:center;gap:6px}
+.music-eq{display:flex;align-items:flex-end;gap:2px;height:18px}
+.music-eq span{width:3px;border-radius:2px;background:#dd9a4d;transition:height .3s}
+.music-eq.off span{height:3px !important;animation:none !important;background:#444}
+.music-eq span:nth-child(1){animation:eq1 .6s ease-in-out infinite}
+.music-eq span:nth-child(2){animation:eq2 .5s ease-in-out infinite .1s}
+.music-eq span:nth-child(3){animation:eq3 .7s ease-in-out infinite .2s}
+.music-eq span:nth-child(4){animation:eq4 .55s ease-in-out infinite .15s}
+.music-play-btn{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#b86a24,#dd9a4d);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;box-shadow:0 4px 15px rgba(221,154,77,.25)}
+.music-play-btn:hover{transform:scale(1.08);box-shadow:0 6px 20px rgba(221,154,77,.4)}
+.music-play-btn svg{width:18px;height:18px;fill:#fff}
+.music-vol-row{display:flex;align-items:center;gap:12px;margin-top:4px}
+.music-vol-icon{color:#666;font-size:14px;width:20px;text-align:center;flex-shrink:0;cursor:pointer;transition:color .2s}
+.music-vol-icon:hover{color:#dd9a4d}
+.vol-slider{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:rgba(255,255,255,.1);outline:none;cursor:pointer;direction:ltr}
+.vol-slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#dd9a4d;cursor:pointer;box-shadow:0 2px 8px rgba(221,154,77,.4);transition:transform .2s}
+.vol-slider::-webkit-slider-thumb:hover{transform:scale(1.2)}
+.vol-slider::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#dd9a4d;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(221,154,77,.4)}
+.vol-pct{font-size:11px;color:#666;min-width:30px;text-align:center;direction:ltr}
+.music-loading{font-size:11px;color:#666;display:flex;align-items:center;gap:6px}
+.music-loading::before{content:'';width:12px;height:12px;border:2px solid rgba(221,154,77,.2);border-top-color:#dd9a4d;border-radius:50%;animation:sp .8s linear infinite}
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.theme-card{cursor:pointer;border-radius:14px;padding:14px 10px;text-align:center;border:2px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);transition:all .3s;position:relative;overflow:hidden}
+.theme-card:hover{border-color:rgba(221,154,77,.25);background:rgba(221,154,77,.03)}
+.theme-card.active{border-color:#dd9a4d;background:rgba(221,154,77,.08)}
+.theme-card.active::before{content:'';position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:#dd9a4d;box-shadow:0 0 8px rgba(221,154,77,.5)}
+.theme-preview{width:100%;height:52px;border-radius:8px;margin-bottom:10px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)}
+.theme-preview-dark{background:#0a0a0a}
+.theme-preview-light{background:#faf6f1}
+.theme-preview-default{background:linear-gradient(135deg,#0a0a0a 50%,#faf6f1 50%)}
+.tp-bar{height:8px;width:100%;position:absolute;top:0}
+.tp-bar-dark{background:rgba(255,255,255,.06)}
+.tp-bar-light{background:rgba(0,0,0,.05)}
+.tp-bar-default{background:linear-gradient(to right,rgba(255,255,255,.06) 50%,rgba(0,0,0,.05) 50%)}
+.tp-line{height:3px;border-radius:2px;margin:14px 8px 0;opacity:.5}
+.tp-line-dark{background:#444;width:60%}
+.tp-line-light{background:#c4b5a3;width:60%}
+.tp-line-default{background:linear-gradient(to right,#444 50%,#c4b5a3 50%);width:60%}
+.tp-dot{width:6px;height:6px;border-radius:50%;position:absolute;bottom:10px;right:10px}
+.tp-dot-dark{background:#dd9a4d}
+.tp-dot-light{background:#b86a24}
+.tp-dot-default{background:linear-gradient(135deg,#dd9a4d 50%,#b86a24 50%)}
+.theme-label{font-size:11px;font-weight:600;color:#ccc;margin-bottom:2px}
+.theme-sub{font-size:9px;color:#555}
+.sp-gear{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:16px;color:#888;transition:all .3s;flex-shrink:0;position:relative}
+.sp-gear:hover{color:#dd9a4d;border-color:rgba(221,154,77,.3);background:rgba(221,154,77,.05)}
+.sp-gear .gear-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#22c55e;border:1.5px solid #0e0e0e;display:none}
+.sp-gear.music-on .gear-dot{display:block}
+.mob-menu{display:none;padding:12px 20px 16px;border-top:1px solid rgba(255,255,255,.05);max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease}
+.mob-menu.open{display:block;max-height:300px;padding:12px 20px 16px}
+.mob-menu a{display:block;padding:8px 0;font-size:14px;color:#aaa;transition:color .2s}
+.mob-menu a:hover{color:#dd9a4d}
+[data-theme="light"] body{background:#faf6f1 !important;color:#2d1810 !important}
+[data-theme="light"] .gl{background:rgba(255,255,255,.7) !important;border-color:rgba(0,0,0,.08) !important;backdrop-filter:blur(20px) !important}
+[data-theme="light"] .crd{background:rgba(255,255,255,.6) !important;border-color:rgba(0,0,0,.06) !important;backdrop-filter:blur(20px) !important}
+[data-theme="light"] .crd:hover{border-color:rgba(184,106,36,.3) !important;box-shadow:0 15px 40px rgba(0,0,0,.08) !important}
+[data-theme="light"] .inf{background:rgba(255,255,255,.8) !important;border-color:rgba(0,0,0,.12) !important;color:#2d1810 !important}
+[data-theme="light"] .inf::placeholder{color:#a89880 !important}
+[data-theme="light"] .inf:focus{border-color:#b86a24 !important}
+[data-theme="light"] .po{background:rgba(0,0,0,.02) !important;border-color:rgba(0,0,0,.08) !important}
+[data-theme="light"] .po:hover{border-color:rgba(184,106,36,.3) !important;background:rgba(184,106,36,.04) !important}
+[data-theme="light"] .po.on{border-color:#b86a24 !important;background:rgba(184,106,36,.08) !important}
+[data-theme="light"] .po.on .ra{background:#b86a24 !important;border-color:#b86a24 !important}
+[data-theme="light"] .ra{border-color:rgba(0,0,0,.2) !important}
+[data-theme="light"] nav{background:rgba(250,246,241,.92) !important;border-bottom-color:rgba(0,0,0,.06) !important}
+[data-theme="light"] .nl a{color:#6b5c4d !important}
+[data-theme="light"] .mob-menu a{color:#6b5c4d !important}
+[data-theme="light"] .mob-menu{border-top-color:rgba(0,0,0,.06) !important}
+[data-theme="light"] [style*="background:#1a0d05"]{background:#f0ebe4 !important}
+[data-theme="light"] [style*="border-bottom:1px solid rgba(255,255,255,.03)"]{border-bottom-color:rgba(0,0,0,.06) !important}
+[data-theme="light"] [style*="color:#b8860b"]{color:#8b6914 !important}
+[data-theme="light"] [style*="color:#888"]{color:#8b7355 !important}
+[data-theme="light"] [style*="color:#aaa"]{color:#8b7355 !important}
+[data-theme="light"] [style*="color:#777"]{color:#9a8b7c !important}
+[data-theme="light"] [style*="color:#666"]{color:#9a8b7c !important}
+[data-theme="light"] [style*="color:#555"]{color:#b8a58e !important}
+[data-theme="light"] [style*="color:#444"]{color:#b8a58e !important}
+[data-theme="light"] h1 span:first-child{color:#2d1810 !important}
+[data-theme="light"] h2{color:#2d1810 !important}
+[data-theme="light"] h3{color:#2d1810 !important}
+[data-theme="light"] [style*="background:rgba(255,255,255,.05)"]{background:rgba(255,255,255,.5) !important}
+[data-theme="light"] [style*="background:rgba(255,255,255,.02)"]{background:rgba(255,255,255,.4) !important}
+[data-theme="light"] .mb{background:#fff !important;border-color:rgba(0,0,0,.08) !important}
+[data-theme="light"] [style*="background:#0a0a0a"]{background:#f8f4ef !important}
+[data-theme="light"] footer{background:#f0ebe4 !important}
+[data-theme="light"] [style*="border-top:1px solid rgba(255,255,255,.04)"]{border-top-color:rgba(0,0,0,.06) !important}
+[data-theme="light"] [style*="border-bottom:1px solid rgba(255,255,255,.04)"]{border-bottom-color:rgba(0,0,0,.06) !important}
+[data-theme="light"] [style*="color:#ef4444"]{color:#dc2626 !important}
+[data-theme="light"] [style*="background:rgba(239,68,68,.08)"]{background:rgba(220,38,38,.06) !important}
+[data-theme="light"] [style*="border:1px solid rgba(239,68,68,.15)"]{border-color:rgba(220,38,38,.15) !important}
+[data-theme="light"] [style*="background:rgba(239,68,68,.1)"]{background:rgba(220,38,38,.08) !important}
+[data-theme="light"] [style*="border:1px solid rgba(239,68,68,.2)"]{border-color:rgba(220,38,38,.2) !important}
+[data-theme="light"] [style*="color:#7d4120"]{color:#c4a882 !important}
+[data-theme="light"] .shm{-webkit-text-fill-color:transparent !important}
+[data-theme="light"] [style*="background:rgba(184,106,36,.15)"]{background:rgba(184,106,36,.12) !important}
+[data-theme="light"] [style*="background:rgba(184,106,36,.08)"]{background:rgba(184,106,36,.06) !important}
+[data-theme="light"] [style*="background:rgba(184,106,36,.04)"]{background:rgba(184,106,36,.03) !important}
+[data-theme="light"] [style*="background:rgba(125,65,32,.06)"]{background:rgba(125,65,32,.03) !important}
+[data-theme="light"] [style*="background:rgba(220,38,38,.04)"]{background:rgba(220,38,38,.02) !important}
+[data-theme="light"] [style*="background:rgba(221,154,77,.06)"]{background:rgba(221,154,77,.04) !important}
+[data-theme="light"] [style*="background:rgba(221,154,77,.12)"]{background:rgba(221,154,77,.06) !important}
+[data-theme="light"] [style*="border:1px solid rgba(184,106,36,.15)"]{border-color:rgba(184,106,36,.1) !important}
+[data-theme="light"] [style*="border:1px solid rgba(184,106,36,.08)"]{border-color:rgba(184,106,36,.06) !important}
+[data-theme="light"] [style*="background:rgba(255,255,255,.03)"]{background:rgba(255,255,255,.5) !important}
+[data-theme="light"] [style*="border:1px solid rgba(255,255,255,.06)"]{border-color:rgba(0,0,0,.08) !important}
+[data-theme="light"] [style*="border:1px solid rgba(255,255,255,.1)"]{border-color:rgba(0,0,0,.1) !important}
+[data-theme="light"] [style*="border:1px solid rgba(255,255,255,.05)"]{border-color:rgba(0,0,0,.06) !important}
+[data-theme="light"] [style*="background:rgba(5,5,5,.88)"]{background:rgba(250,246,241,.92) !important}
+[data-theme="light"] [style*="background:#030303"]{background:#ede8e1 !important}
+[data-theme="light"] [style*="background:rgba(0,0,0,.5)"]{background:rgba(0,0,0,.4) !important}
+[data-theme="light"] [style*="background:linear-gradient(to top,#0e0e0e"]{background:linear-gradient(to top,#fff,transparent 60%) !important}
+[data-theme="light"] [style*="color:#e8bc7e"]{color:#8b6914 !important}
+[data-theme="light"] [style*="color:#dd9a4d"]{color:#b86a24 !important}
+[data-theme="light"] .gb{color:#fff !important}
+[data-theme="light"] .mf{background:linear-gradient(135deg,#e8d5c0,#d4b896,#b86a24) !important;box-shadow:0 6px 20px rgba(184,106,36,.25) !important}
+[data-theme="light"] .mf svg{fill:#fff !important}
+[data-theme="light"] .mf.on .mrn{border-color:#b86a24 !important}
+[data-theme="light"] .sp-panel{background:rgba(255,255,255,.97) !important;border-left-color:rgba(0,0,0,.06) !important}
+[data-theme="light"] .sp-head{background:rgba(255,255,255,.97) !important;border-bottom-color:rgba(0,0,0,.06) !important}
+[data-theme="light"] .sp-title{color:#2d1810 !important}
+[data-theme="light"] .sp-close{background:rgba(0,0,0,.04) !important;border-color:rgba(0,0,0,.08) !important;color:#8b7355 !important}
+[data-theme="light"] .sp-close:hover{background:rgba(220,38,38,.06) !important}
+[data-theme="light"] .music-card{background:rgba(0,0,0,.03) !important;border-color:rgba(0,0,0,.06) !important}
+[data-theme="light"] .music-card.playing{border-color:rgba(184,106,36,.25) !important}
+[data-theme="light"] .music-name{color:#2d1810 !important}
+[data-theme="light"] .music-status{color:#9a8b7c !important}
+[data-theme="light"] .music-eq.off span{background:#ccc !important}
+[data-theme="light"] .vol-slider{background:rgba(0,0,0,.1) !important}
+[data-theme="light"] .vol-pct{color:#9a8b7c !important}
+[data-theme="light"] .music-vol-icon{color:#9a8b7c !important}
+[data-theme="light"] .theme-card{background:rgba(0,0,0,.02) !important;border-color:rgba(0,0,0,.08) !important}
+[data-theme="light"] .theme-card:hover{border-color:rgba(184,106,36,.25) !important}
+[data-theme="light"] .theme-card.active{border-color:#b86a24 !important;background:rgba(184,106,36,.06) !important}
+[data-theme="light"] .theme-card.active::before{background:#b86a24 !important}
+[data-theme="light"] .theme-label{color:#2d1810 !important}
+[data-theme="light"] .theme-sub{color:#9a8b7c !important}
+[data-theme="light"] .sp-gear{background:rgba(0,0,0,.04) !important;border-color:rgba(0,0,0,.08) !important;color:#8b7355 !important}
+[data-theme="light"] .sp-gear:hover{color:#b86a24 !important}
+[data-theme="light"] .sp-gear .gear-dot{border-color:#fff !important}
+[data-theme="light"] [style*="background:rgba(0,0,0,.75)"]{background:rgba(0,0,0,.4) !important}
+[data-theme="light"] .sp-sec-title{color:#b86a24 !important}
+[data-theme="light"] .sp-sec-title::after{background:linear-gradient(to left,rgba(184,106,36,.2),transparent) !important}
+[data-theme="light"] [style*="font-size:10px;color:#555"]{color:#9a8b7c !important}
+[data-theme="light"] .ts{background:rgba(34,197,94,.1) !important;border-color:rgba(34,197,94,.2) !important;color:#16a34a !important}
+[data-theme="light"] .te{background:rgba(239,68,68,.1) !important;border-color:rgba(239,68,68,.2) !important;color:#dc2626 !important}
+[data-theme="light"] .wb{color:#fff !important}
+@media(max-width:768px){.g3{grid-template-columns:1fr 1fr!important}.g2{grid-template-columns:1fr!important}.g4{grid-template-columns:repeat(2,1fr)!important}.nl{display:none!important}.mob{display:flex!important}}
+@media(max-width:480px){.g3{grid-template-columns:1fr!important}.sp-panel{width:100%;max-width:100vw}}
+@media(min-width:769px){.mm{display:none!important}.mob{display:none!important}.mob-menu{display:none!important}}
 </style>
 </head>
 <body>
-
-<!-- Toast -->
-<div class="toast-box" id="toasts"></div>
-
-<!-- Music -->
-<button class="music-fab" id="musicBtn" onclick="toggleMusic()">
-<div class="ring-anim"></div>
-<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3zm12-2c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3z"/></svg>
-</button>
-
-<!-- Top Bar -->
-<div class="topbar">
-<div class="topbar-inner">
-<a href="https://wa.me/201008070259" target="_blank" style="display:flex;align-items:center;gap:6px">📞 <span dir="ltr">+20 10 08070259</span></a>
-<div style="display:flex;align-items:center;gap:12px">
-<a href="#" aria-label="Instagram">📷</a>
-<a href="#" aria-label="Facebook">📘</a>
-<a href="https://youtube.com" target="_blank" aria-label="YouTube">▶️</a>
+<div class="tb" id="toasts"></div>
+<div id="ytPlayerDiv" style="position:fixed;bottom:-100px;left:-100px;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1;overflow:hidden"></div>
+<button class="mf" id="musicBtn" onclick="toggleMusic()"><div class="mrn"></div><svg id="musicIcon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3zm12-2c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3z"/></svg></button>
+<div class="sp-backdrop" id="spBackdrop" onclick="closeSettings()"></div>
+<div class="sp-panel" id="spPanel">
+<div class="sp-head"><div class="sp-title"><div class="sp-title-icon">⚙</div>الإعدادات</div><button class="sp-close" onclick="closeSettings()">✕</button></div>
+<div class="sp-sec"><div class="sp-sec-title">الموسيقى</div><div class="music-card" id="musicCard"><div class="music-row"><div class="music-thumb"><img src="https://img.youtube.com/vi/eX2PZcoS0J8/mqdefault.jpg" alt=""></div><div class="music-info"><div class="music-name">YouTube Music</div><div class="music-status"><div class="music-eq off" id="musicEq"><span></span><span></span><span></span><span></span></div><span id="musicStateText">متوقف</span></div></div><button class="music-play-btn" id="musicPlayBtn" onclick="toggleMusic()"><svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg id="pauseIcon" viewBox="0 0 24 24" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button></div><div class="music-vol-row"><span class="music-vol-icon" id="volIcon" onclick="toggleMute()">🔊</span><input type="range" class="vol-slider" id="volSlider" min="0" max="100" value="60" oninput="changeVolume(this.value)"><span class="vol-pct" id="volPct">60%</span></div><div id="musicLoading" class="music-loading" style="margin-top:10px;display:none">جاري تحميل المشغل...</div></div></div>
+<div class="sp-sec"><div class="sp-sec-title">المظهر</div><div class="theme-grid"><div class="theme-card active" id="themeDark" onclick="setTheme('dark')"><div class="theme-preview theme-preview-dark"><div class="tp-bar tp-bar-dark"></div><div class="tp-line tp-line-dark"></div><div class="tp-dot tp-dot-dark"></div></div><div class="theme-label">داكنة</div><div class="theme-sub">Dark</div></div><div class="theme-card" id="themeLight" onclick="setTheme('light')"><div class="theme-preview theme-preview-light"><div class="tp-bar tp-bar-light"></div><div class="tp-line tp-line-light"></div><div class="tp-dot tp-dot-light"></div></div><div class="theme-label">فاتحة</div><div class="theme-sub">Light</div></div><div class="theme-card" id="themeDefault" onclick="setTheme('default')"><div class="theme-preview theme-preview-default"><div class="tp-bar tp-bar-default"></div><div class="tp-line tp-line-default"></div><div class="tp-dot tp-dot-default"></div></div><div class="theme-label">كما هي</div><div class="theme-sub">Default</div></div></div></div>
 </div>
+<div style="background:#1a0d05;border-bottom:1px solid rgba(255,255,255,.03);padding:8px 20px;font-size:12px"><div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;color:#b8860b;flex-wrap:wrap;gap:8px"><a href="https://wa.me/201008070259" target="_blank" style="display:flex;align-items:center;gap:6px">&#9742; <span dir="ltr">+20 10 08070259</span></a><div style="display:flex;align-items:center;gap:12px"><a href="#" style="font-size:16px" title="Instagram">&#127247;</a><a href="#" style="font-size:16px" title="Facebook">&#127216;</a><a href="https://youtube.com" target="_blank" style="font-size:16px" title="YouTube">&#9654;</a></div></div></div>
+<nav style="position:sticky;top:0;z-index:50;background:rgba(5,5,5,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.05)">
+<div style="max-width:1100px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:56px">
+<div style="display:flex;align-items:center;gap:10px"><div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#3a1b0d,#7d4120,#dd9a4d);display:flex;align-items:center;justify-content:center;font-size:18px">&#127856;</div><div><span style="font-family:'Playfair Display',serif;font-weight:700;color:#e8bc7e">Tarte Au</span> <span class="shm" style="font-family:'Playfair Display',serif;font-weight:700">Chocolat</span></div></div>
+<div class="nl" style="display:flex;align-items:center;gap:28px"><a href="#home" style="font-size:14px;color:#aaa">الرئيسية</a><a href="#menu" style="font-size:14px;color:#aaa">القائمة</a><a href="#offers" style="font-size:14px;color:#aaa">العروض</a><a href="#delivery" style="font-size:14px;color:#aaa">التوصيل</a></div>
+<div style="display:flex;align-items:center;gap:8px"><a href="https://youtube.com" target="_blank" class="nl" style="display:none;font-size:12px;color:#ef4444;padding:6px 12px;border-radius:8px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.15);align-items:center;gap:4px">&#9654; YouTube</a><button class="sp-gear" id="spGearBtn" onclick="openSettings()">⚙<span class="gear-dot"></span></button><button class="mob" style="display:none;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.05);font-size:20px" onclick="toggleMobMenu()">&#9776;</button></div>
 </div>
-</div>
-
-<!-- Nav -->
-<nav class="nav">
-<div style="max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:56px">
-<div style="display:flex;align-items:center;gap:10px">
-<div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#3a1b0d,#7d4120,#dd9a4d);display:flex;align-items:center;justify-content:center;font-size:18px">🧁</div>
-<div><span style="font-family:'Playfair Display',serif;font-weight:700;color:#e8bc7e">Tarte Au</span> <span class="shim" style="font-family:'Playfair Display',serif;font-weight:700">Chocolat</span></div>
-</div>
-<div class="nav-links" style="display:flex;align-items:center;gap:28px">
-<a href="#home" style="font-size:14px;color:#aaa;transition:color 0.3s">الرئيسية</a>
-<a href="#menu" style="font-size:14px;color:#aaa;transition:color 0.3s">القائمة</a>
-<a href="#offers" style="font-size:14px;color:#aaa;transition:color 0.3s">العروض</a>
-<a href="#delivery" style="font-size:14px;color:#aaa;transition:color 0.3s">التوصيل</a>
-</div>
-<button class="mob-btn" style="display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.05)" onclick="document.getElementById('mobMenu').classList.toggle('hidden')">☰</button>
-</div>
-<div id="mobMenu" class="mob-menu hidden" style="padding:12px 20px 16px;border-top:1px solid rgba(255,255,255,0.05)">
-<a href="#home" style="display:block;padding:8px 0;font-size:14px;color:#aaa">الرئيسية</a>
-<a href="#menu" style="display:block;padding:8px 0;font-size:14px;color:#aaa">القائمة</a>
-<a href="#offers" style="display:block;padding:8px 0;font-size:14px;color:#aaa">العروض</a>
-<a href="#delivery" style="display:block;padding:8px 0;font-size:14px;color:#aaa">التوصيل</a>
-</div>
+<div class="mob-menu" id="mobMenu"><a href="#home" onclick="closeMobMenu()">الرئيسية</a><a href="#menu" onclick="closeMobMenu()">القائمة</a><a href="#offers" onclick="closeMobMenu()">العروض</a><a href="#delivery" onclick="closeMobMenu()">التوصيل</a><a href="javascript:void(0)" onclick="closeMobMenu();openSettings()">⚙ الإعدادات</a></div>
 </nav>
-
-<!-- Hero -->
-<section id="home" style="min-height:85vh;display:flex;align-items:center;position:relative;overflow:hidden">
-<div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(221,154,77,0.12) 0%,transparent 70%)"></div>
-<div style="position:absolute;top:60px;right:40px;width:250px;height:250px;background:rgba(184,106,36,0.08);border-radius:50%;filter:blur(60px)"></div>
-<div style="max-width:1200px;margin:0 auto;padding:40px 20px;width:100%;display:flex;align-items:center;gap:60px;flex-wrap:wrap;position:relative">
-<div style="flex:1;min-width:300px;text-align:center">
-<div style="display:inline-block;padding:6px 16px;border-radius:20px;margin-bottom:20px;font-size:12px;color:#dd9a4d" class="glass">✨ أفضل حلويات الشوكولاتة</div>
-<h1 style="font-family:'Playfair Display',serif;font-size:3.8rem;font-weight:700;line-height:1.1;margin-bottom:20px">
-<span style="color:#fff">Tarte Au</span><br>
-<span class="shim hero-t2">Chocolat</span>
-</h1>
-<p style="color:#888;font-size:16px;line-height:1.7;margin-bottom:28px;max-width:440px;margin-left:auto;margin-right:auto">اكتشف عالمًا من الحلويات الفرنسية الفاخرة المصنوعة من أجود أنواع الشوكولاتة البلجيكية</p>
-<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-<a href="#menu" class="grad-btn" style="display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:12px;color:#fff;font-weight:500;font-size:14px">استكشف القائمة ←</a>
-<a href="https://youtube.com" target="_blank" class="glass" style="display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:12px;color:#ef4444;font-weight:500;font-size:14px;transition:all 0.3s">▶️ شاهدنا على يوتيوب</a>
-</div>
-</div>
-<div style="flex:1;min-width:280px;display:flex;justify-content:center">
-<div style="position:relative;width:320px;height:320px">
-<div style="position:absolute;inset:0;border-radius:50%;border:1px solid rgba(184,106,36,0.15);animation:spin 20s linear infinite"></div>
-<div style="position:absolute;inset:16px;border-radius:50%;border:1px solid rgba(184,106,36,0.08);animation:spin 15s linear infinite reverse"></div>
-<div style="position:absolute;inset:30px;border-radius:20px;overflow:hidden;animation:float 4s ease-in-out infinite;box-shadow:0 20px 50px rgba(58,27,13,0.5)">
-<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&h=500&fit=crop" alt="Chocolate Cake" style="width:100%;height:100%;object-fit:cover">
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Stats -->
-<div style="padding:40px 20px;border-top:1px solid rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.04)">
-<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center">
-<div class="sr"><div class="shim" style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700">+5000</div><div style="font-size:11px;color:#666;margin-top:4px">عميل سعيد</div></div>
-<div class="sr"><div class="shim" style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700">25+</div><div style="font-size:11px;color:#666;margin-top:4px">نوع حلوى</div></div>
-<div class="sr"><div class="shim" style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700">100%</div><div style="font-size:11px;color:#666;margin-top:4px">مكونات طبيعية</div></div>
-<div class="sr"><div class="shim" style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700">30 دقيقة</div><div style="font-size:11px;color:#666;margin-top:4px">وقت التوصيل</div></div>
-</div>
-</div>
-
-<!-- Menu -->
-<section id="menu" style="padding:80px 20px">
-<div style="max-width:1200px;margin:0 auto">
-<div style="text-align:center;margin-bottom:60px" class="sr">
-<div style="display:inline-block;padding:6px 16px;border-radius:20px;margin-bottom:12px;font-size:12px;color:#dd9a4d" class="glass">🍽️ قائمتنا المميزة</div>
-<h2 style="font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700">حلويات <span class="shim">لا تُقاوم</span></h2>
-<p style="color:#888;margin-top:12px;font-size:15px">اضغط على أي حلوى لطلبها مباشرة</p>
-</div>
-<div id="menuGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px" class="grid-3"></div>
-</div>
-</section>
-
-<!-- Offers -->
-<section id="offers" style="padding:80px 20px;position:relative;overflow:hidden">
-<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:500px;height:500px;background:rgba(184,106,36,0.04);border-radius:50%;filter:blur(80px)"></div>
-<div style="max-width:1200px;margin:0 auto;position:relative">
-<div class="glass sr" style="border-radius:24px;padding:50px 30px;text-align:center;position:relative;overflow:hidden">
-<div style="position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:rgba(221,154,77,0.06);border-radius:50%;filter:blur(40px)"></div>
-<div style="display:inline-block;padding:6px 16px;border-radius:20px;margin-bottom:16px;font-size:12px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#ef4444">🔥 عرض محدود</div>
-<h2 style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;margin-bottom:12px">خصم <span style="color:#ef4444">50%</span></h2>
-<p style="color:#888;font-size:16px;max-width:500px;margin:0 auto 30px">على جميع حلويات الشوكولاتة! العرض ساري لفترة محدودة</p>
-<div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px">
-<div class="glass" style="border-radius:12px;padding:12px 16px;min-width:65px"><div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#dd9a4d" id="cD">02</div><div style="font-size:9px;color:#666">يوم</div></div>
-<span style="color:#7d4120;font-size:1.2rem">:</span>
-<div class="glass" style="border-radius:12px;padding:12px 16px;min-width:65px"><div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#dd9a4d" id="cH">18</div><div style="font-size:9px;color:#666">ساعة</div></div>
-<span style="color:#7d4120;font-size:1.2rem">:</span>
-<div class="glass" style="border-radius:12px;padding:12px 16px;min-width:65px"><div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#dd9a4d" id="cM">45</div><div style="font-size:9px;color:#666">دقيقة</div></div>
-<span style="color:#7d4120;font-size:1.2rem">:</span>
-<div class="glass" style="border-radius:12px;padding:12px 16px;min-width:65px"><div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#dd9a4d" id="cS">30</div><div style="font-size:9px;color:#666">ثانية</div></div>
-</div>
-<a href="#menu" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:12px;background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;font-weight:600;font-size:14px;transition:all 0.3s">اطلب الآن من القائمة ←</a>
-</div>
-</div>
-</section>
-
-<!-- Delivery -->
-<section id="delivery" style="padding:80px 20px">
-<div style="max-width:1200px;margin:0 auto">
-<div style="text-align:center;margin-bottom:60px" class="sr">
-<div style="display:inline-block;padding:6px 16px;border-radius:20px;margin-bottom:12px;font-size:12px;color:#dd9a4d" class="glass">🚚 خدمة التوصيل</div>
-<h2 style="font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700">توصيل <span class="shim">سريع وموثوق</span></h2>
-</div>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px" class="grid-3">
-<div class="glass sr" style="border-radius:16px;padding:30px;text-align:center;transition:transform 0.3s">
-<div style="width:50px;height:50px;border-radius:12px;background:rgba(184,106,36,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:22px">👆</div>
-<div style="width:28px;height:28px;border-radius:50%;background:#dd9a4d;color:#1a0d05;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">1</div>
-<h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:6px">اضغط على الحلوى</h3>
-<p style="color:#888;font-size:13px">اختر واضغط للطلب</p>
-</div>
-<div class="glass sr" style="border-radius:16px;padding:30px;text-align:center;transition:transform 0.3s">
-<div style="width:50px;height:50px;border-radius:12px;background:rgba(184,106,36,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:22px">💳</div>
-<div style="width:28px;height:28px;border-radius:50%;background:#dd9a4d;color:#1a0d05;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">2</div>
-<h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:6px">حوّل وأرسل الإيصال</h3>
-<p style="color:#888;font-size:13px">فودافون كاش أو InstaPay</p>
-</div>
-<div class="glass sr" style="border-radius:16px;padding:30px;text-align:center;transition:transform 0.3s">
-<div style="width:50px;height:50px;border-radius:12px;background:rgba(184,106,36,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:22px">📦</div>
-<div style="width:28px;height:28px;border-radius:50%;background:#dd9a4d;color:#1a0d05;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">3</div>
-<h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:6px">استلم طلبك</h3>
-<p style="color:#888;font-size:13px">في أقل من 30 دقيقة</p>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Footer -->
-<footer style="padding:50px 20px 30px;border-top:1px solid rgba(255,255,255,0.04);background:#030303">
-<div style="max-width:1200px;margin:0 auto">
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-bottom:40px" class="grid-2">
-<div>
-<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">🧁 <span style="font-family:'Playfair Display',serif;font-weight:700;color:#e8bc7e">Tarte Au Chocolat</span></div>
-<p style="color:#666;font-size:13px;line-height:1.6">نقدم أرقى حلويات الشوكولاتة الفرنسية منذ 2018</p>
-</div>
-<div>
-<div style="font-weight:600;font-size:13px;margin-bottom:12px">روابط سريعة</div>
-<a href="#home" style="display:block;color:#666;font-size:13px;padding:4px 0">الرئيسية</a>
-<a href="#menu" style="display:block;color:#666;font-size:13px;padding:4px 0">القائمة</a>
-<a href="#offers" style="display:block;color:#666;font-size:13px;padding:4px 0">العروض</a>
-</div>
-<div>
-<div style="font-weight:600;font-size:13px;margin-bottom:12px">تواصل معنا</div>
-<a href="https://wa.me/201008070259" target="_blank" style="display:flex;align-items:center;gap:6px;color:#666;font-size:13px;padding:4px 0">📞 <span dir="ltr">+20 10 08070259</span></a>
-<div style="display:flex;align-items:center;gap:6px;color:#666;font-size:13px;padding:4px 0">📍 القاهرة، مصر</div>
-<div style="display:flex;align-items:center;gap:6px;color:#666;font-size:13px;padding:4px 0">🕐 يومياً 10 ص - 12 م</div>
-</div>
-<div>
-<div style="font-weight:600;font-size:13px;margin-bottom:12px">تابعنا</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<a href="#" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px" class="glass">📷</a>
-<a href="#" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px" class="glass">📘</a>
-<a href="https://youtube.com" target="_blank" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px" class="glass">▶️</a>
-<a href="https://wa.me/201008070259" target="_blank" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px" class="glass">💬</a>
-</div>
-</div>
-</div>
-<div style="padding-top:24px;border-top:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
-<div style="font-size:11px;color:#444">© 2025 Tarte Au Chocolat. جميع الحقوق محفوظة</div>
-</div>
-</div>
-</footer>
-
-<!-- ORDER MODAL -->
-<div class="modal-bg" id="orderModal">
-<div class="modal-box">
-<div style="position:relative;height:170px;overflow:hidden" id="mPreview">
-<img id="mImg" src="" alt="" style="width:100%;height:100%;object-fit:cover">
-<div style="position:absolute;inset:0;background:linear-gradient(to top,#0e0e0e,transparent 60%)"></div>
-<button onclick="closeModal()" style="position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:10px;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff">✕</button>
-<div style="position:absolute;bottom:10px;right:16px;left:16px">
-<h3 id="mName" style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700"></h3>
-<p id="mPrice" style="color:#dd9a4d;font-weight:700;font-size:14px"></p>
-</div>
-</div>
-<div style="padding:20px;display:flex;flex-direction:column;gap:14px;max-height:50vh;overflow-y:auto">
-<input type="text" id="fName" placeholder="الاسم الكامل *" class="input-f">
-<input type="tel" id="fPhone" placeholder="رقم الهاتف * (010xxxxxxxxx)" dir="ltr" class="input-f" style="text-align:left">
-<input type="text" id="fAddr" placeholder="العنوان بالتفصيل *" class="input-f">
-<div>
-<div style="font-size:11px;color:#666;margin-bottom:6px">نوع الطلب</div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-<div class="pay-opt on" onclick="pickType(this,'توصيل للمنزل')"><div class="radio"></div><span style="font-size:12px">🏠 توصيل</span></div>
-<div class="pay-opt" onclick="pickType(this,'استلام من الفرع')"><div class="radio"></div><span style="font-size:12px">🏪 استلام</span></div>
-</div>
-</div>
-<div>
-<div style="font-size:11px;color:#666;margin-bottom:6px">طريقة الدفع</div>
-<div style="display:flex;flex-direction:column;gap:6px">
-<div class="pay-opt on" onclick="pickPay(this,'فودافون كاش')"><div class="radio"></div><span style="font-size:12px">📱 فودافون كاش (01008070259)</span></div>
-<div class="pay-opt" onclick="pickPay(this,'InstaPay')"><div class="radio"></div><span style="font-size:12px">🏦 InstaPay (01008070259)</span></div>
-</div>
-</div>
-<div>
-<div style="font-size:11px;color:#666;margin-bottom:6px">الكمية</div>
-<div style="display:flex;align-items:center;gap:12px">
-<button onclick="chgQty(-1)" style="width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#aaa" class="glass">−</button>
-<span id="mQty" style="font-size:18px;font-weight:700;min-width:24px;text-align:center">1</span>
-<button onclick="chgQty(1)" style="width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#aaa" class="glass">+</button>
-</div>
-</div>
-<input type="text" id="fNotes" placeholder="ملاحظات (اختياري)" class="input-f">
-</div>
-<div style="padding:16px 20px;border-top:1px solid rgba(255,255,255,0.05);background:#0a0a0a">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-<span style="font-size:12px;color:#666">الإجمالي</span>
-<span id="mTotal" style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#dd9a4d">0 ج.م</span>
-</div>
-<button onclick="sendWA()" class="wa-btn" style="width:100%;padding:14px;border-radius:12px;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px">💬 أرسل الطلب + إيصال التحويل</button>
-<div style="font-size:10px;color:#555;text-align:center;margin-top:8px">⚠️ بعد الإرسال، أرفق صورة إيصال التحويل في المحادثة</div>
-</div>
-</div>
-</div>
-
+<section id="home" style="min-height:88vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:40px 20px"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(221,154,77,.12) 0%,transparent 70%)"></div><div style="position:absolute;top:60px;right:40px;width:280px;height:280px;background:rgba(184,106,36,.08);border-radius:50%;filter:blur(60px)"></div><div style="position:absolute;bottom:40px;left:20px;width:200px;height:200px;background:rgba(125,65,32,.06);border-radius:50%;filter:blur(50px)"></div><div style="max-width:1100px;margin:0 auto;width:100%;display:flex;align-items:center;gap:60px;flex-wrap:wrap;position:relative"><div style="flex:1;min-width:280px;text-align:center"><div class="gl" style="display:inline-block;padding:6px 16px;margin-bottom:20px;font-size:12px;color:#dd9a4d;animation:fu .8s ease-out forwards">&#10024; أفضل حلويات الشوكولاتة</div><h1 style="font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,4rem);font-weight:700;line-height:1.1;margin-bottom:20px;opacity:0;animation:fu .8s ease-out .1s forwards"><span style="color:#fff">Tarte Au</span><br><span class="shm">Chocolat</span></h1><p style="color:#888;font-size:16px;line-height:1.7;margin-bottom:28px;max-width:440px;margin-left:auto;margin-right:auto;opacity:0;animation:fu .8s ease-out .2s forwards">اكتشف عالمًا من الحلويات الفرنسية الفاخرة المصنوعة من أجود أنواع الشوكولاتة البلجيكية والنوتيلا</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fu .8s ease-out .3s forwards"><a href="#menu" class="gb" style="padding:14px 28px">&#127860; استكشف القائمة</a><a href="https://youtube.com" target="_blank" class="gl" style="padding:14px 28px;color:#ef4444;font-weight:500;font-size:14px;transition:all .3s;display:inline-flex;align-items:center;gap:8px">&#9654; شاهدنا على يوتيوب</a></div></div><div style="flex:1;min-width:260px;display:flex;justify-content:center;opacity:0;animation:fu .8s ease-out .4s forwards"><div style="position:relative;width:300px;height:300px"><div style="position:absolute;inset:0;border-radius:50%;border:1px solid rgba(184,106,36,.15);animation:sp 20s linear infinite"></div><div style="position:absolute;inset:16px;border-radius:50%;border:1px solid rgba(184,106,36,.08);animation:sp 15s linear infinite reverse"></div><div style="position:absolute;inset:28px;border-radius:20px;overflow:hidden;animation:fl 4s ease-in-out infinite;box-shadow:0 20px 50px rgba(58,27,13,.5)"><img src="https://z-cdn-media.chatglm.cn/files/ad580d6d-7bc2-4513-bff6-ac66711efd92.jpg?auth_key=1883354346-0b4b3b4b5517406c8e77a43c9fa1b84a-0-1c1a015645fcad0c454f5968d9daa756" alt="Tarte Au Chocolat" style="width:100%;height:100%;object-fit:cover"></div><div class="gl pu-glow" style="position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);padding:10px 18px;display:flex;align-items:center;gap:10px;border-radius:14px;white-space:nowrap"><div style="font-size:20px">&#128293;</div><div><div style="font-size:10px;color:#999">خصم اليوم</div><div style="font-size:18px;font-weight:700;color:#dd9a4d">50%</div></div></div></div></div></div></section>
+<div style="padding:40px 20px;border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)"><div class="g4" style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center"><div class="sr"><div class="shm" style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700">+5000</div><div style="font-size:11px;color:#666;margin-top:4px">عميل سعيد</div></div><div class="sr"><div class="shm" style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700">11+</div><div style="font-size:11px;color:#666;margin-top:4px">نوع حلوى</div></div><div class="sr"><div class="shm" style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700">100%</div><div style="font-size:11px;color:#666;margin-top:4px">مكونات طبيعية</div></div><div class="sr"><div class="shm" style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700">30 دقيقة</div><div style="font-size:11px;color:#666;margin-top:4px">وقت التوصيل</div></div></div></div>
+<section id="menu" style="padding:80px 20px"><div style="max-width:1100px;margin:0 auto"><div style="text-align:center;margin-bottom:60px" class="sr"><div class="gl" style="display:inline-block;padding:6px 16px;margin-bottom:12px;font-size:12px;color:#dd9a4d">&#127860; قائمتنا المميزة</div><h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,2.8rem);font-weight:700">حلويات <span class="shm">لا تُقاوم</span></h2><p style="color:#888;margin-top:12px;font-size:15px">اضغط على أي حلوى لطلبها مباشرة عبر واتساب</p></div><div id="menuGrid" class="g3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px"></div></div></section>
+<section id="offers" style="padding:80px 20px;position:relative;overflow:hidden"><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:500px;height:500px;background:rgba(184,106,36,.04);border-radius:50%;filter:blur(80px)"></div><div style="max-width:1100px;margin:0 auto;position:relative"><div class="gl sr" style="padding:50px 30px;text-align:center;position:relative;overflow:hidden"><div style="position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:rgba(221,154,77,.06);border-radius:50%;filter:blur(40px)"></div><div style="position:absolute;bottom:-30px;left:-30px;width:100px;height:100px;background:rgba(220,38,38,.04);border-radius:50%;filter:blur(40px)"></div><div style="display:inline-block;padding:6px 16px;border-radius:20px;margin-bottom:16px;font-size:12px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);color:#ef4444">&#128293; عرض محدود</div><h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:700;margin-bottom:12px">خصم <span style="color:#ef4444">50%</span></h2><p style="color:#888;font-size:16px;max-width:500px;margin:0 auto 30px">على جميع حلويات الشوكولاتة! العرض ساري لفترة محدودة</p><div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px"><div class="gl" style="padding:12px 16px;min-width:60px"><div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#dd9a4d" id="cD">02</div><div style="font-size:9px;color:#666">يوم</div></div><span style="color:#7d4120;font-size:1.2rem">:</span><div class="gl" style="padding:12px 16px;min-width:60px"><div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#dd9a4d" id="cH">18</div><div style="font-size:9px;color:#666">ساعة</div></div><span style="color:#7d4120;font-size:1.2rem">:</span><div class="gl" style="padding:12px 16px;min-width:60px"><div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#dd9a4d" id="cM">45</div><div style="font-size:9px;color:#666">دقيقة</div></div><span style="color:#7d4120;font-size:1.2rem">:</span><div class="gl" style="padding:12px 16px;min-width:60px"><div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#dd9a4d" id="cS">30</div><div style="font-size:9px;color:#666">ثانية</div></div></div><a href="#menu" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:12px;background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;font-weight:600;font-size:14px;transition:all .3s">&#128293; اطلب الآن من القائمة</a></div></div></section>
+<section id="delivery" style="padding:80px 20px"><div style="max-width:1100px;margin:0 auto"><div style="text-align:center;margin-bottom:60px" class="sr"><div class="gl" style="display:inline-block;padding:6px 16px;margin-bottom:12px;font-size:12px;color:#dd9a4d">&#128666; خدمة التوصيل</div><h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,2.8rem);font-weight:700">توصيل <span class="shm">سريع وموثوق</span></h2></div><div class="g3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px"><div class="gl sr" style="padding:30px;text-align:center"><div style="font-size:32px;margin-bottom:10px">&#128071;</div><div style="width:28px;height:28px;border-radius:50%;background:#dd9a4d;color:#1a0d05;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">1</div><h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:6px">اضغط على الحلوى</h3><p style="color:#888;font-size:13px">اختر واضغط للطلب</p></div><div class="gl sr" style="padding:30px;text-align:center"><div style="font-size:32px;margin-bottom:10px">&#128179;</div><div style="width:28px;height:28px;border-radius:50%;background:#dd9a4d;color:#1a0d05;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">2</div><h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:6px">حوّل وأرسل الإيصال</h3><p style="color:#888;font-size:13px">فودافون كاش أو InstaPay</p></div><div class="gl sr" style="padding:30px;text-align:center"><div style="font-size:32px;margin-bottom:10px">&#128230;</div><div style="width:28px;height:28px;border-radius:50%;background:#dd9a4d;color:#1a0d05;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">3</div><h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:6px">استلم طلبك</h3><p style="color:#888;font-size:13px">في أقل من 30 دقيقة</p></div></div><div class="g4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px"><div class="gl sr" style="padding:16px;display:flex;align-items:center;gap:12px"><div style="font-size:22px">&#9201;</div><div><div style="font-size:13px;font-weight:600">توصيل سريع</div><div style="font-size:11px;color:#888">30 دقيقة كحد أقصى</div></div></div><div class="gl sr" style="padding:16px;display:flex;align-items:center;gap:12px"><div style="font-size:22px">&#128205;</div><div><div style="font-size:13px;font-weight:600">توصيل مجاني</div><div style="font-size:11px;color:#888">للطلبات فوق 200 ج.م</div></div></div><div class="gl sr" style="padding:16px;display:flex;align-items:center;gap:12px"><div style="font-size:22px">&#9989;</div><div><div style="font-size:13px;font-weight:600">جودة مضمونة</div><div style="font-size:11px;color:#888">100% مكونات طبيعية</div></div></div><div class="gl sr" style="padding:16px;display:flex;align-items:center;gap:12px"><div style="font-size:22px">&#127904;</div><div><div style="font-size:13px;font-weight:600">دعم 24/7</div><div style="font-size:11px;color:#888">خدمة عملاء متميزة</div></div></div></div></div></section>
+<footer style="padding:50px 20px 30px;border-top:1px solid rgba(255,255,255,.04);background:#030303"><div style="max-width:1100px;margin:0 auto"><div class="g2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-bottom:40px"><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">&#127856; <span style="font-family:'Playfair Display',serif;font-weight:700;color:#e8bc7e">Tarte Au Chocolat</span></div><p style="color:#666;font-size:13px;line-height:1.6">نقدم أرقى حلويات الشوكولاتة الفرنسية منذ 2018</p></div><div><div style="font-weight:600;font-size:13px;margin-bottom:12px">روابط سريعة</div><a href="#home" style="display:block;color:#666;font-size:13px;padding:4px 0">الرئيسية</a><a href="#menu" style="display:block;color:#666;font-size:13px;padding:4px 0">القائمة</a><a href="#offers" style="display:block;color:#666;font-size:13px;padding:4px 0">العروض</a><a href="#delivery" style="display:block;color:#666;font-size:13px;padding:4px 0">التوصيل</a></div><div><div style="font-weight:600;font-size:13px;margin-bottom:12px">تواصل معنا</div><div style="color:#666;font-size:13px;padding:4px 0">&#9742; <span dir="ltr">+20 10 08070259</span></div><div style="color:#666;font-size:13px;padding:4px 0">&#128205; القاهرة، مصر</div><div style="color:#666;font-size:13px;padding:4px 0">&#128336; يومياً 10 ص - 12 م</div></div><div><div style="font-weight:600;font-size:13px;margin-bottom:12px">تابعنا</div><div style="display:flex;gap:8px;flex-wrap:wrap"><a href="#" class="gl" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:14px">&#127247;</a><a href="#" class="gl" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:14px">&#127216;</a><a href="https://youtube.com" target="_blank" class="gl" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:14px">&#9654;</a><a href="https://wa.me/201008070259" target="_blank" class="gl" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:14px">&#128172;</a></div></div></div><div style="padding-top:24px;border-top:1px solid rgba(255,255,255,.04);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11px;color:#444"><span>&copy; 2025 Tarte Au Chocolat. جميع الحقوق محفوظة</span></div></div></footer>
+<div class="mo" id="orderModal"><div class="mb"><div style="position:relative;height:160px;overflow:hidden"><img id="mImg" src="" alt="" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0;background:linear-gradient(to top,#0e0e0e,transparent 60%)"></div><button onclick="closeM()" style="position:absolute;top:10px;left:10px;width:32px;height:32px;border-radius:8px;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff">&#10005;</button><div style="position:absolute;bottom:10px;right:16px;left:16px"><h3 id="mN" style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700"></h3><p id="mP" style="color:#dd9a4d;font-weight:700;font-size:14px"></p></div></div><div style="padding:18px;display:flex;flex-direction:column;gap:12px;max-height:50vh;overflow-y:auto"><input type="text" id="fN" placeholder="الاسم الكامل *" class="inf"><input type="tel" id="fP" placeholder="رقم الهاتف * (010xxxxxxxxx)" dir="ltr" class="inf" style="text-align:left"><input type="text" id="fA" placeholder="العنوان بالتفصيل *" class="inf"><div><div style="font-size:11px;color:#666;margin-bottom:6px">نوع الطلب</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="po on" onclick="pkT(this,'توصيل للمنزل')"><div class="ra"></div><span style="font-size:12px">&#127968; توصيل</span></div><div class="po" onclick="pkT(this,'استلام من الفرع')"><div class="ra"></div><span style="font-size:12px">&#127978; استلام</span></div></div></div><div><div style="font-size:11px;color:#666;margin-bottom:6px">طريقة الدفع</div><div style="display:flex;flex-direction:column;gap:6px"><div class="po on" onclick="pkP(this,'فودافون كاش')"><div class="ra"></div><span style="font-size:12px">&#128241; فودافون كاش (01008070259)</span></div><div class="po" onclick="pkP(this,'InstaPay')"><div class="ra"></div><span style="font-size:12px">&#127974; InstaPay (01008070259)</span></div></div></div><div><div style="font-size:11px;color:#666;margin-bottom:6px">الكمية</div><div style="display:flex;align-items:center;gap:12px"><button onclick="cQ(-1)" class="gl" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#aaa">&#8722;</button><span id="mQ" style="font-size:18px;font-weight:700;min-width:24px;text-align:center">1</span><button onclick="cQ(1)" class="gl" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#aaa">+</button></div></div><input type="text" id="fNo" placeholder="ملاحظات (اختياري)" class="inf"></div><div style="padding:16px 18px;border-top:1px solid rgba(255,255,255,.05);background:#0a0a0a"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span style="font-size:12px;color:#666">الإجمالي</span><span id="mT" style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#dd9a4d">0 ج.م</span></div><button onclick="sendW()" class="wb" style="width:100%;padding:14px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px">&#128172; أرسل الطلب + إيصال التحويل</button><div style="font-size:10px;color:#555;text-align:center;margin-top:8px">&#9888;&#65039; بعد الإرسال، أرفق صورة إيصال التحويل في المحادثة</div></div></div></div>
 <script>
-var items=[
-{id:1,n:'تارت الشوكولاتة',p:85,op:170,d:'تارت فرنسي بالشوكولاتة الداكنة مع كريمة الغاناش',i:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&h=300&fit=crop',b:'خصم 50%',bc:'r'},
-{id:2,n:'كيك اللافآ',p:65,d:'كيك الشوكولاتة السائلة مع آيس كريم الفانيلا',i:'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=400&h=300&fit=crop',b:''},
-{id:3,n:'تيراميسو',p:75,d:'تيراميسو إيطالي أصلي بالقهوة والماسكربوني',i:'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&h=300&fit=crop',b:''},
-{id:4,n:'براونيز الشوكولاتة',p:45,op:90,d:'براونيز كثيفة بالشوكولاتة مع قطع الجوز',i:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&h=300&fit=crop',b:'خصم 50%',bc:'r'},
-{id:5,n:'كريب الشوكولاتة',p:55,d:'كريب رقيق محشي بصوص الشوكولاتة والموز',i:'https://images.unsplash.com/photo-1519340333755-56e9c1d04579?w=400&h=300&fit=crop',b:''},
-{id:6,n:'تشيز كيك',p:95,d:'تشيز كيك كريمي بطبقة الشوكولاتة الداكنة',i:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxIpc-rUqzNu-hqJL_6SZEZ7WgIhPHrieqSV7cjWORYQ&s=10',b:''},
-{id:7,n:'تشيز كيك بلوبيري',p:95,d:'تشيز كيك كلاسيكي مع صوص التوت الأزرق',i:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLIRz0P-z4Jw_8IE-KoyTfiEgXX7yC4Fwq0d4Jmhl0DA&s=10',b:'جديد',bc:'g'},
-{id:8,n:'موفان الشوكولاتة',p:35,d:'موفان طازج بقطع الشوكولاتة والكاكاو',i:'https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=400&h=300&fit=crop',b:''},
-{id:9,n:'فوندان الشوكولاتة',p:110,d:'فوندان شوكولاتة فرنسي فاخر للشخصين',i:'https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?w=400&h=300&fit=crop',b:''}
-];
-
-var cur=null,qty=1,oType='توصيل للمنزل',oPay='فودافون كاش',WA='201008070259';
-
-function buildMenu(){
-var g=document.getElementById('menuGrid');
-if(!g)return;
-var h='';
-for(var i=0;i<items.length;i++){
-var it=items[i];
-h+='<div class="card sr" onclick="openM('+it.id+')" style="transition-delay:'+i*60+'ms">';
-h+='<div style="position:relative;height:192px;overflow:hidden">';
-h+='<img class="card-img" src="'+it.i+'" alt="'+it.n+'" loading="lazy" onerror="this.src=\'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop\'">';
-if(it.b){h+='<div style="position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:8px;font-size:10px;font-weight:700;color:#fff" class="'+(it.bc==='g'?'badge-green':'badge-red')+'">'+it.b+'</div>';}
-h+='</div>';
-h+='<div style="padding:18px">';
-h+='<div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:6px">';
-h+='<div style="font-family:\'Playfair Display\',serif;font-size:1.05rem;font-weight:600">'+it.n+'</div>';
-h+='<div style="width:32px;height:32px;border-radius:8px;background:rgba(184,106,36,0.15);display:flex;align-items:center;justify-content:center;color:#dd9a4d;font-size:16px;flex-shrink:0">+</div>';
-h+='</div>';
-h+='<div style="font-size:11px;color:#777;margin-bottom:10px">'+it.d+'</div>';
-h+='<div style="display:flex;align-items:center;gap:8px">';
-h+='<span style="font-size:1.1rem;font-weight:700;color:#dd9a4d">'+it.p+' ج.م</span>';
-if(it.op){h+='<span style="font-size:13px;color:#555;text-decoration:line-through">'+it.op+' ج.م</span>';}
-h+='</div></div></div>';
-}
-g.innerHTML=h;
-doReveal();
-}
-
-function openM(id){
-cur=null;qty=1;
-for(var i=0;i<items.length;i++){if(items[i].id===id){cur=items[i];break;}}
-if(!cur)return;
-document.getElementById('mImg').src=cur.i;
-document.getElementById('mName').textContent=cur.n;
-document.getElementById('mPrice').textContent=cur.p+' ج.م';
-document.getElementById('mQty').textContent='1';
-document.getElementById('mTotal').textContent=cur.p+' ج.م';
-document.getElementById('orderModal').classList.add('open');
-document.body.style.overflow='hidden';
-}
-function closeModal(){
-document.getElementById('orderModal').classList.remove('open');
-document.body.style.overflow='';
-cur=null;
-}
-function chgQty(d){
-qty+=d;if(qty<1)qty=1;if(qty>20)qty=20;
-document.getElementById('mQty').textContent=qty;
-if(cur)document.getElementById('mTotal').textContent=(cur.p*qty)+' ج.م';
-}
-function pickType(el,v){
-oType=v;
-var s=el.parentElement.children;
-for(var i=0;i<s.length;i++)s[i].classList.remove('on');
-el.classList.add('on');
-}
-function pickPay(el,v){
-oPay=v;
-var s=el.parentElement.children;
-for(var i=0;i<s.length;i++)s[i].classList.remove('on');
-el.classList.add('on');
-}
-
-function sendWA(){
-var nm=document.getElementById('fName').value.trim();
-var ph=document.getElementById('fPhone').value.trim();
-var ad=document.getElementById('fAddr').value.trim();
-var nt=document.getElementById('fNotes').value.trim();
-if(!nm){toast('يرجى إدخال الاسم','e');return;}
-if(!ph){toast('يرجى إدخال رقم الهاتف','e');return;}
-if(!ad){toast('يرجى إدخال العنوان','e');return;}
-if(!cur){toast('خطأ','e');return;}
-
-var tot=cur.p*qty;
-var df=tot>=200?0:25;
-var gt=tot+df;
-
-var pt='';
-if(oPay==='فودافون كاش'){pt='\n💳 الدفع: فودافون كاش\n📱 حوّل على: 01008070259\n📸 أرفق صورة إيصال التحويل';}
-else{pt='\n💳 الدفع: InstaPay\n📱 حوّل على: 01008070259\n📸 أرفق صورة إيصال التحويل';}
-
-var now=new Date();
-var ds=now.toLocaleDateString('ar-EG');
-var ts=now.toLocaleTimeString('ar-EG');
-
-var msg='🧁 *طلب جديد - Tarte Au Chocolat*\n━━━━━━━━━━━━━━━\n\n🍫 *المنتج:*\n ◾ '+cur.n+'\n ◾ الكمية: '+qty+'\n ◾ '+cur.p+' ج.م × '+qty+' = '+tot+' ج.م\n\n📦 المجموع: '+tot+' ج.م\n🚚 التوصيل: '+(df===0?'مجاني ✨':df+' ج.م')+'\n💰 *الإجمالي: '+gt+' ج.م*\n\n━━━━━━━━━━━━━━━\n\n👤 *العميل:*\n ◾ الاسم: '+nm+'\n ◾ الهاتف: '+ph+'\n ◾ العنوان: '+ad+'\n ◾ نوع الطلب: '+oType+pt+'\n'+(nt?'\n📝 ملاحظات: '+nt:'')+'\n\n━━━━━━━━━━━━━━━\n📅 '+ds+' - '+ts+'\n\n_شكراً لاختيارك Tarte Au Chocolat_ 🍫';
-
-window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
-toast('جاري فتح واتساب ✅','s');
-setTimeout(function(){
-closeModal();
-document.getElementById('fName').value='';
-document.getElementById('fPhone').value='';
-document.getElementById('fAddr').value='';
-document.getElementById('fNotes').value='';
-},600);
-}
-
-function toast(m,t){
-var c=document.getElementById('toasts');
-var d=document.createElement('div');
-d.className='toast '+(t==='s'?'toast-s':'toast-e');
-d.textContent=m;
-c.appendChild(d);
-setTimeout(function(){d.style.opacity='0';d.style.transition='opacity 0.3s';setTimeout(function(){d.remove();},300);},2500);
-}
-
-// ===== MUSIC (Web Audio API) =====
-var audioCtx=null,musicOn=false,melodyInt=null;
-
-function toggleMusic(){
-var btn=document.getElementById('musicBtn');
-if(musicOn){
-if(melodyInt)clearInterval(melodyInt);
-if(audioCtx){audioCtx.close();audioCtx=null;}
-musicOn=false;
-btn.classList.remove('on');
-return;
-}
-audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-musicOn=true;
-btn.classList.add('on');
-playMelody();
-}
-
-function playNote(freq,start,dur,vol){
-if(!audioCtx)return;
-var o=audioCtx.createOscillator();
-var g=audioCtx.createGain();
-o.type='sine';
-o.frequency.value=freq;
-g.gain.setValueAtTime(vol||0.06,audioCtx.currentTime+start);
-g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+start+dur);
-o.connect(g);
-g.connect(audioCtx.destination);
-o.start(audioCtx.currentTime+start);
-o.stop(audioCtx.currentTime+start+dur+0.05);
-}
-
-function playMelody(){
-var notes=[261.6,293.7,329.6,349.2,392.0,440.0,493.9,523.3];
-var i=0;
-function step(){
-if(!audioCtx||!musicOn)return;
-var f=notes[i%notes.length];
-playNote(f,0,1.5,0.05);
-playNote(f*0.5,0,1.5,0.03);
-playNote(f*1.5,0.1,1.2,0.02);
-i++;
-}
-step();
-melodyInt=setInterval(step,1800);
-}
-
-// ===== COUNTDOWN =====
-var cSec=2*86400+18*3600+45*60+30;
-setInterval(function(){
-if(cSec<=0)return;cSec--;
-var d=Math.floor(cSec/86400),h=Math.floor((cSec%86400)/3600),m=Math.floor((cSec%3600)/60),s=cSec%60;
-document.getElementById('cD').textContent=String(d).padStart(2,'0');
-document.getElementById('cH').textContent=String(h).padStart(2,'0');
-document.getElementById('cM').textContent=String(m).padStart(2,'0');
-document.getElementById('cS').textContent=String(s).padStart(2,'0');
-},1000);
-
-// ===== SCROLL REVEAL =====
-function doReveal(){
-var els=document.querySelectorAll('.sr');
-var obs=new IntersectionObserver(function(ent){
-for(var i=0;i<ent.length;i++){
-if(ent[i].isIntersecting){
-ent[i].target.classList.add('vis');
-obs.unobserve(ent[i].target);
-}
-}
-},{threshold:0.08});
-for(var i=0;i<els.length;i++)obs.observe(els[i]);
-}
-
-// ===== SMOOTH SCROLL =====
-document.querySelectorAll('a[href^="#"]').forEach(function(a){
-a.addEventListener('click',function(e){
-e.preventDefault();
-var t=document.querySelector(this.getAttribute('href'));
-if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
-});
-});
-
-// ===== INIT =====
-buildMenu();
+var ytPlayer=null,ytReady=false,ytPlaying=false,ytVolume=60,ytMuted=false,prevVol=60;
+var ytLoadTimeout=setTimeout(function(){if(!ytReady){document.getElementById('musicLoading').style.display='none';}},15000);
+function loadYTAPI(){var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';var first=document.getElementsByTagName('script')[0];first.parentNode.insertBefore(tag,first);}
+function onYouTubeIframeAPIReady(){try{ytPlayer=new YT.Player('ytPlayerDiv',{height:'1',width:'1',videoId:'eX2PZcoS0J8',playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,modestbranding:1,rel:0,showinfo:0,loop:1,playlist:'eX2PZcoS0J8'},events:{onReady:function(e){ytReady=true;clearTimeout(ytLoadTimeout);document.getElementById('musicLoading').style.display='none';e.target.setVolume(ytVolume);e.target.setPlaybackQuality('small');},onStateChange:function(e){if(e.data===YT.PlayerState.PLAYING){ytPlaying=true;updateMusicUI(true);}else if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED){ytPlaying=false;updateMusicUI(false);}},onError:function(){document.getElementById('musicLoading').style.display='block';document.getElementById('musicLoading').innerHTML='&#9888; خطأ في التحميل';ytReady=false;}}});}catch(e){document.getElementById('musicLoading').style.display='block';document.getElementById('musicLoading').innerHTML='&#9888; المتصفح لا يدعم المشغل';}}
+function toggleMusic(){if(!ytReady){document.getElementById('musicLoading').style.display='block';ts('المشغل لم يكتمل التحميل بعد','e');return;}try{if(ytPlaying){ytPlayer.pauseVideo();}else{ytPlayer.playVideo();}}catch(e){ts('حدث خطأ','e');}}
+function updateMusicUI(p){var btn=document.getElementById('musicBtn'),card=document.getElementById('musicCard'),eq=document.getElementById('musicEq'),st=document.getElementById('musicStateText'),pi=document.getElementById('playIcon'),pa=document.getElementById('pauseIcon'),gb=document.getElementById('spGearBtn');if(p){btn.classList.add('on');card.classList.add('playing');eq.classList.remove('off');st.textContent='جاري التشغيل';pi.style.display='none';pa.style.display='block';gb.classList.add('music-on');}else{btn.classList.remove('on');card.classList.remove('playing');eq.classList.add('off');st.textContent='متوقف';pi.style.display='block';pa.style.display='none';gb.classList.remove('music-on');}}
+function changeVolume(v){ytVolume=parseInt(v);ytMuted=false;document.getElementById('volPct').textContent=ytVolume+'%';updateVolIcon();if(ytReady)try{ytPlayer.setVolume(ytMuted?0:ytVolume);}catch(e){}}
+function toggleMute(){if(ytMuted){ytMuted=false;ytVolume=prevVol;}else{prevVol=ytVolume;ytMuted=true;}document.getElementById('volSlider').value=ytMuted?0:ytVolume;document.getElementById('volPct').textContent=(ytMuted?0:ytVolume)+'%';updateVolIcon();if(ytReady)try{ytPlayer.setVolume(ytMuted?0:ytVolume);}catch(e){}}
+function updateVolIcon(){var i=document.getElementById('volIcon');if(ytMuted||ytVolume===0)i.textContent='🔇';else if(ytVolume<40)i.textContent='🔉';else i.textContent='🔊';}
+function openSettings(){document.getElementById('spBackdrop').classList.add('open');document.getElementById('spPanel').classList.add('open');document.body.style.overflow='hidden';}
+function closeSettings(){document.getElementById('spBackdrop').classList.remove('open');document.getElementById('spPanel').classList.remove('open');document.body.style.overflow='';}
+function toggleMobMenu(){document.getElementById('mobMenu').classList.toggle('open');}
+function closeMobMenu(){document.getElementById('mobMenu').classList.remove('open');}
+function setTheme(t){var c=document.querySelectorAll('.theme-card');for(var i=0;i<c.length;i++)c[i].classList.remove('active');if(t==='dark'){document.documentElement.removeAttribute('data-theme');document.getElementById('themeDark').classList.add('active');}else if(t==='light'){document.documentElement.setAttribute('data-theme','light');document.getElementById('themeLight').classList.add('active');}else{document.documentElement.removeAttribute('data-theme');document.getElementById('themeDefault').classList.add('active');}ts('تم تغيير المظهر ✓','s');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeSettings();closeM();closeMobMenu();}});
+var IT=[{id:1,n:"\u062A\u0634\u064A\u0633 \u0643\u064A\u0643 \u0646\u0648\u062A\u064A\u0644\u0627",p:85,d:"\u062A\u0634\u064A\u0633 \u0643\u064A\u0643 \u0643\u0631\u064A\u0645\u064A \u0628\u0637\u0628\u0642\u0629 \u0627\u0644\u0646\u0648\u062A\u064A\u0644\u0627 \u0627\u0644\u063A\u0646\u064A\u0629 \u0648\u0627\u0644\u0634\u0648\u0643\u0648\u0644\u0627\u062A\u0629 \u0627\u0644\u062F\u0627\u0643\u0646\u0629",i:"https://z-cdn-media.chatglm.cn/files/739e6a71-e19c-49ba-867b-14f4d6b94b89.jpg?auth_key=1883354346-5f55653e01cf46e7835d399ade786052-0-e1570fd4dda57ab818fd9d907b1f8332",b:"\u0627\u0644\u0623\u0643\u062B\u0631 \u0637\u0644\u0628\u0627\u064B",bc:"b"},{id:2,n:"\u062A\u0634\u064A\u0633 \u0643\u064A\u0643 \u0628\u0644\u0648\u0628\u064A\u0631\u064A",p:85,d:"\u062A\u0634\u064A\u0633 \u0643\u064A\u0643 \u0643\u0644\u0627\u0633\u064A\u0643\u064A \u0645\u0639 \u0635\u0648\u0635 \u0627\u0644\u062A\u0648\u062A \u0627\u0644\u0623\u0632\u0631\u0642 \u0627\u0644\u0637\u0627\u0632\u062C",i:"https://z-cdn-media.chatglm.cn/files/2140a3ee-2777-4b13-9649-acc8bce80b3b.jpg?auth_key=1883354346-c9140489800b4049b7f3e4ad024815f4-0-f7e95d30ab6b1502c48fb206ac8a362a",b:"\u062C\u062F\u064A\u062F",bc:"g"},{id:3,n:"\u0628\u0631\u0627\u0648\u0646\u064A\u0632 \u0646\u0648\u062A\u064A\u0644\u0627",p:130,d:"\u0628\u0631\u0627\u0648\u0646\u064A\u0632 \u0643\u062B\u064A\u0641\u0629 \u0628\u0627\u0644\u0634\u0648\u0643\u0648\u0644\u0627\u062A\u0629 \u0645\u0639 \u0637\u0628\u0642\u0629 \u0646\u0648\u062A\u064A\u0644\u0627 \u0643\u0631\u064A\u0645\u064A\u0629",i:"https://z-cdn-media.chatglm.cn/files/39c6e6e5-429b-4270-8e48-8e875cda8372.jpg?auth_key=1883354346-4d307f03d5bb4684a9a85b6e4de7a88e-0-b4664fb6fb6d2ea88d8354449cfa13dd",b:"",bc:""},{id:4,n:"\u0643\u064A\u0643 \u0643\u0648\u0643\u064A\u0632",p:60,d:"\u0643\u064A\u0643 \u0628\u0627\u0644\u0643\u0648\u0643\u064A\u0632 \u0627\u0644\u0645\u0642\u0631\u0645\u0634\u0629 \u0648\u0627\u0644\u0634\u0648\u0643\u0648\u0644\u0627\u062A\u0629 \u062A\u0634\u064A\u0628\u0633",i:"https://z-cdn-media.chatglm.cn/files/afb35cf8-07ca-4339-ae79-2486d7431638.jpg?auth_key=1883354346-e8e2b954632840ed8b70df49823143be-0-f779acb93832ae82235ed929faaef2e7",b:"",bc:""},{id:5,n:"\u0625\u0643\u0644\u064A\u0631 \u0646\u0648\u062A\u064A\u0644\u0627 / \u0643\u0631\u0627\u0645\u064A\u0644",p:30,d:"\u0625\u0643\u0644\u064A\u0631 \u0641\u0631\u0646\u0633\u064A \u0645\u062D\u0634\u064A \u0628\u0627\u0644\u0646\u0648\u062A\u064A\u0644\u0627 \u0623\u0648 \u0627\u0644\u0643\u0631\u0627\u0645\u064A\u0644 - \u0627\u0644\u0642\u0637\u0639\u0629",i:"https://z-cdn-media.chatglm.cn/files/b4b98c37-34ad-4124-b513-7f3db8a74d3f.jpg?auth_key=1883354346-474203cb7dd64efc890b050e8e17980c-0-7e4c1d209b11304c19de00ce5c19adbe",b:"",bc:""},{id:6,n:"\u0641\u0627\u062F\u062C \u0643\u064A\u0643 \u0646\u0648\u062A\u064A\u0644\u0627",p:100,d:"\u0641\u0627\u062F\u062C \u0643\u064A\u0643 \u063A\u0646\u064A \u0628\u0627\u0644\u0634\u0648\u0643\u0648\u0644\u0627\u062A\u0629 \u0648\u0627\u0644\u0646\u0648\u062A\u064A\u0644\u0627 - \u0627\u0644\u0642\u0637\u0639\u0629",i:"https://z-cdn-media.chatglm.cn/files/ad580d6d-7bc2-4513-bff6-ac66711efd92.jpg?auth_key=1883354346-0b4b3b4b5517406c8e77a43c9fa1b84a-0-1c1a015645fcad0c454f5968d9daa756",b:"",bc:""},{id:7,n:"\u0633\u064A\u0646\u0627\u0628\u0648\u0646 \u0631\u0648\u0644 \u0646\u0648\u062A\u064A\u0644\u0627 / \u0643\u0631\u0627\u0645\u064A\u0644",p:100,d:"\u0633\u064A\u0646\u0627\u0628\u0648\u0646 \u0631\u0648\u0644 \u0637\u0627\u0632\u062C \u0628\u0627\u0644\u0646\u0648\u062A\u064A\u0644\u0627 \u0623\u0648 \u0627\u0644\u0643\u0631\u0627\u0645\u064A\u0644 \u0648\u0627\u0644\u0642\u0631\u0641\u0629 - \u0627\u0644\u0642\u0637\u0639\u0629",i:"https://z-cdn-media.chatglm.cn/files/51d2d708-ff9c-4824-a35f-a4d67a1925a2.jpg?auth_key=1883354346-df534eeaea4d42a4ac60d08784dfe40c-0-6b4ec2a50a83f59de54c2737a95050ca",b:"",bc:""},{id:8,n:"\u062A\u0648\u0631\u062A\u0629 \u0641\u0648\u0627\u0643\u0629",p:600,d:"\u062A\u0648\u0631\u062A\u0629 \u0627\u062D\u062A\u0631\u0627\u0641\u064A\u0629 \u0628\u0627\u0644\u0641\u0648\u0627\u0643\u0629 \u0627\u0644\u0637\u0627\u0632\u062C\u0629 \u0648\u0627\u0644\u0643\u0631\u064A\u0645\u0629 - \u0644\u0644\u0645\u0646\u0627\u0633\u0628\u0627\u062A",i:"https://z-cdn-media.chatglm.cn/files/2d837427-d7bc-4aa9-ba12-270176afed81.jpg?auth_key=1883354346-accf28486b824112a55bf47badb4bff9-0-92dc6abd6e64a6f155ab4c4af30515c8",b:"",bc:""},{id:9,n:"\u062A\u0648\u0631\u062A \u0625\u0643\u0644\u064A\u0631 \u0645\u0627\u0646\u062C\u0648 / \u0646\u0648\u062A\u064A\u0644\u0627 / \u0628\u0644\u0648\u0628\u064A\u0631\u064A",p:250,d:"\u062A\u0648\u0631\u062A\u0629 \u0625\u0643\u0644\u064A\u0631 \u0628\u062B\u0644\u0627\u062B \u0646\u0643\u0647\u0627\u062A - \u062A\u0643\u0641\u064A 6 \u0623\u0634\u062E\u0627\u0635",i:"https://z-cdn-media.chatglm.cn/files/2b484308-8701-4f2a-87c2-e3eabb6df606.jpg?auth_key=1883354346-922da58fba3b4a0bb7bf35db3d4124ab-0-c0bea94bb6358bdafe93c87ac40ab8c8",b:"",bc:""},{id:10,n:"\u0645\u0648\u0644\u062A\u0646 \u0643\u064A\u0643",p:85,d:"\u0645\u0648\u0644\u062A\u0646 \u0643\u064A\u0643 \u0628\u0627\u0644\u0634\u0648\u0643\u0648\u0644\u0627\u062A\u0629 \u0627\u0644\u0633\u0627\u0626\u0644\u0629 \u0645\u0639 \u0622\u064A\u0633 \u0643\u0631\u064A\u0645 \u0627\u0644\u0641\u0627\u0646\u064A\u0644\u0627",i:"https://z-cdn-media.chatglm.cn/files/d4175499-f473-473c-bfac-91fb6fb3939b.jpg?auth_key=1883354346-8dcba9f04d5c41b394aa52c322e3991d-0-3ec242ed1658668a3c9f36facab6cb4e",b:"",bc:""},{id:11,n:"\u0628\u0648\u0645\u0628\u0648\u0644\u064A\u0646\u064A \u0646\u0648\u062A\u064A\u0644\u0627",p:70,d:"\u0628\u0648\u0645\u0628\u0648\u0644\u064A\u0646\u064A \u0625\u064A\u0637\u0627\u0644\u064A \u0645\u062D\u0634\u064A \u0628\u0627\u0644\u0646\u0648\u062A\u064A\u0644\u0627 - \u0645\u0642\u0631\u0645\u0634 \u0645\u0646 \u0628\u0631\u0647 \u0648\u0637\u0631\u064A \u0645\u0646 \u062C\u0648\u0647",i:"https://z-cdn-media.chatglm.cn/files/8c947406-918f-41ce-879d-191b6e07fb74.jpg?auth_key=1883354346-273864e37aca4d189a3766e6cc313543-0-cb7a2557751ca9acfa2bfb33d80a951c",b:"\u062C\u062F\u064A\u062F",bc:"g"}];
+var cur=null,qty=1,oT="\u062A\u0648\u0635\u064A\u0644 \u0644\u0644\u0645\u0646\u0632\u0644",oPa="\u0641\u0648\u062F\u0627\u0641\u0648\u0646 \u0643\u0627\u0634",WAN="201008070259";
+function bld(){var g=document.getElementById("menuGrid");if(!g)return;var h="";for(var i=0;i<IT.length;i++){var t=IT[i];h+='<div class="crd sr" onclick="opM('+t.id+')" style="transition-delay:'+i*50+'ms"><div style="position:relative;overflow:hidden;height:200px"><img class="cim" src="'+t.i+'" alt="'+t.n+'" loading="lazy" onerror="this.style.display=\'none\'">';if(t.b){h+='<div class="'+(t.bc==="g"?"bg_":t.bc==="b"?"bb":"br")+'">'+t.b+"</div>";}h+='</div><div style="padding:16px"><div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:6px"><div style="font-family:\'Playfair Display\',serif;font-size:1rem;font-weight:600">'+t.n+'</div><div style="width:30px;height:30px;border-radius:8px;background:rgba(184,106,36,.15);display:flex;align-items:center;justify-content:center;color:#dd9a4d;font-size:16px;flex-shrink:0;transition:all .3s" onmouseover="this.style.background=\'#dd9a4d\';this.style.color=\'#1a0d05\'" onmouseout="this.style.background=\'rgba(184,106,36,.15)\';this.style.color=\'#dd9a4d\'">+</div></div><div style="font-size:11px;color:#777;margin-bottom:8px;line-height:1.5">'+t.d+'</div><div style="display:flex;align-items:center;gap:8px"><span style="font-size:1.05rem;font-weight:700;color:#dd9a4d">'+t.p+" \u062C.\u0645</span></div></div></div>";}g.innerHTML=h;doR();}
+function opM(id){cur=null;qty=1;for(var i=0;i<IT.length;i++){if(IT[i].id===id){cur=IT[i];break;}}if(!cur)return;document.getElementById("mImg").src=cur.i;document.getElementById("mN").textContent=cur.n;document.getElementById("mP").textContent=cur.p+" \u062C.\u0645";document.getElementById("mQ").textContent="1";document.getElementById("mT").textContent=cur.p+" \u062C.\u0645";document.getElementById("orderModal").classList.add("op");document.body.style.overflow="hidden";}
+function closeM(){document.getElementById("orderModal").classList.remove("op");document.body.style.overflow="";cur=null;}
+function cQ(d){qty+=d;if(qty<1)qty=1;if(qty>20)qty=20;document.getElementById("mQ").textContent=qty;if(cur)document.getElementById("mT").textContent=(cur.p*qty)+" \u062C.\u0645";}
+function pkT(el,v){oT=v;var s=el.parentElement.children;for(var i=0;i<s.length;i++)s[i].classList.remove("on");el.classList.add("on");}
+function pkP(el,v){oPa=v;var s=el.parentElement.children;for(var i=0;i<s.length;i++)s[i].classList.remove("on");el.classList.add("on");}
+function sendW(){var nm=document.getElementById("fN").value.trim(),ph=document.getElementById("fP").value.trim(),ad=document.getElementById("fA").value.trim(),no=document.getElementById("fNo").value.trim();if(!nm){ts("\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0627\u0644\u0627\u0633\u0645","e");return;}if(!ph){ts("\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0631\u0642\u0645 \u0627\u0644\u0647\u0627\u062A\u0641","e");return;}if(!ad){ts("\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0627\u0644\u0639\u0646\u0648\u0627\u0646","e");return;}if(!cur){ts("\u062E\u0637\u0623 \u0641\u064A \u0627\u0644\u0645\u0646\u062A\u062C","e");return;}var tot=cur.p*qty,df=tot>=200?0:25,gt=tot+df,pt="";if(oPa==="\u0641\u0648\u062F\u0627\u0641\u0648\u0646 \u0643\u0627\u0634"){pt="\n\u2022 \u0627\u0644\u062F\u0641\u0639: \u0641\u0648\u062F\u0627\u0641\u0648\u0646 \u0643\u0627\u0634\n\u2022 \u062D\u0648\u0651\u0644 \u0639\u0644\u0649: 01008070259\n\u2022 \u0623\u0631\u0641\u0642 \u0635\u0648\u0631\u0629 \u0625\u064A\u0635\u0627\u0644 \u0627\u0644\u062A\u062D\u0648\u064A\u0644";}else{pt="\n\u2022 \u0627\u0644\u062F\u0641\u0639: InstaPay\n\u2022 \u062D\u0648\u0651\u0644 \u0639\u0644\u0649: 01008070259\n\u2022 \u0623\u0631\u0641\u0642 \u0635\u0648\u0631\u0629 \u0625\u064A\u0635\u0627\u0644 \u0627\u0644\u062A\u062D\u0648\u064A\u0644";}var now=new Date(),ds=now.toLocaleDateString("ar-EG"),tm=now.toLocaleTimeString("ar-EG");var msg="\uD83E\uDDC1 \u0637\u0644\u0628 \u062C\u062F\u064A\u062F - Tarte Au Chocolat\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\uD83C\uDF6B \u0627\u0644\u0645\u0646\u062A\u062C:\n \u2022 "+cur.n+"\n \u2022 \u0627\u0644\u0643\u0645\u064A\u0629: "+qty+"\n \u2022 "+cur.p+" \u062C.\u0645 \u00D7 "+qty+" = "+tot+" \u062C.\u0645\n\n\uD83D\uDCE6 \u0627\u0644\u0645\u062C\u0645\u0648\u0639: "+tot+" \u062C.\u0645\n\uD83D\uDE9A \u0627\u0644\u062A\u0648\u0635\u064A\u0644: "+(df===0?"\u0645\u062C\u0627\u0646\u064A \u2728":df+" \u062C.\u0645")+"\n\uD83D\uDCB0 \u0627\u0644\u0625\u062C\u0645\u0627\u0644\u064A: "+gt+" \u062C.\u0645\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\uD83D\uDC64 \u0627\u0644\u0639\u0645\u064A\u0644:\n \u2022 \u0627\u0644\u0627\u0633\u0645: "+nm+"\n \u2022 \u0627\u0644\u0647\u0627\u062A\u0641: "+ph+"\n \u2022 \u0627\u0644\u0639\u0646\u0648\u0627\u0646: "+ad+"\n \u2022 \u0646\u0648\u0639 \u0627\u0644\u0637\u0644\u0628: "+oT+pt+(no?"\n\n\uD83D\uDCDD \u0645\u0644\u0627\u062D\u0638\u0627\u062A: "+no:"")+"\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\uD83D\uDCC5 "+ds+" - "+tm+"\n\n\u0634\u0643\u0631\u0627\u064B \u0644\u0627\u062E\u062A\u064A\u0627\u0631\u0643 Tarte Au Chocolat \uD83C\uDF6B";window.open("https://wa.me/"+WAN+"?text="+encodeURIComponent(msg),"_blank");ts("\u062C\u0627\u0631\u064A \u0641\u062A\u062D \u0648\u0627\u062A\u0633\u0627\u0628 \u2705","s");setTimeout(function(){closeM();document.getElementById("fN").value="";document.getElementById("fP").value="";document.getElementById("fA").value="";document.getElementById("fNo").value="";},600);}
+function ts(m,t){var c=document.getElementById("toasts"),d=document.createElement("div");d.className="tt "+(t==="s"?"ts":"te");d.textContent=m;c.appendChild(d);setTimeout(function(){d.style.opacity="0";setTimeout(function(){d.remove();},300);},2500);}
+var cS=2*86400+18*3600+45*60+30;setInterval(function(){if(cS<=0)return;cS--;var d=Math.floor(cS/86400),h=Math.floor((cS%86400)/3600),m=Math.floor((cS%3600)/60),s=cS%60;document.getElementById("cD").textContent=String(d).padStart(2,"0");document.getElementById("cH").textContent=String(h).padStart(2,"0");document.getElementById("cM").textContent=String(m).padStart(2,"0");document.getElementById("cS").textContent=String(s).padStart(2,"0");},1000);
+function doR(){var els=document.querySelectorAll(".sr");if(!els||!els.length)return;try{var obs=new IntersectionObserver(function(ent){for(var i=0;i<ent.length;i++){if(ent[i].isIntersecting){ent[i].target.classList.add("vi");obs.unobserve(ent[i].target);}}},{threshold:0.08});for(var i=0;i<els.length;i++)obs.observe(els[i]);}catch(e){for(var i=0;i<els.length;i++)els[i].classList.add("vi");}}
+var links=document.querySelectorAll('a[href^="#"]');for(var i=0;i<links.length;i++){links[i].addEventListener("click",function(e){e.preventDefault();var t=document.querySelector(this.getAttribute("href"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});}
+bld();document.getElementById('musicLoading').style.display='block';loadYTAPI();
 </script>
 </body>
 </html>
